@@ -1,0 +1,27 @@
+name: Comprobaciones
+on: [push, pull_request]
+jobs:
+  tests:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: pip install -r backend/requirements.lock
+      - shell: pwsh
+        run: |
+          $env:PATH="$env:PGBIN;$env:PATH"
+          python tools/local_db.py
+          alembic -c backend/alembic.ini upgrade head
+          python -m pytest backend/tests
+      - working-directory: apps/web
+        run: |
+          npm ci
+          npm run build
+          npm test
+          npx playwright install chromium --only-shell
+          npm run e2e

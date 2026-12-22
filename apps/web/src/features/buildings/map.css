@@ -1,0 +1,67 @@
+.map-picker {
+  display: grid;
+  gap: 8px;
+}
+.map-search {
+  display: flex;
+  gap: 8px;
+}
+.map-search input {
+  flex: 1;
+  min-width: 0;
+}
+.map-results {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 140px;
+  overflow: auto;
+}
+.map-results button {
+  width: 100%;
+  text-align: left;
+  font-weight: 400;
+}
+.map-canvas {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e6eeec;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+.map-sheet {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.map-sheet img {
+  position: absolute;
+  width: 256px;
+  height: 256px;
+  max-width: none;
+}
+.map-pin {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50% 50% 50% 0;
+  background: #d6284b;
+  border: 2px solid white;
+  transform: translate(-50%, -115%) rotate(-45deg);
+}
+.map-zoom {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  gap: 4px;
+}
+.map-zoom button {
+  width: 34px;
+  min-height: 34px;
+  padding: 0;
+}

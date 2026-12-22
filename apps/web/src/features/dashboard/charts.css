@@ -1,0 +1,225 @@
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+.kpi-tile {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.kpi-tile small,
+.kpi-tile span {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.kpi-tile strong {
+  font-size: 1.9rem;
+  color: var(--ink);
+  line-height: 1.1;
+}
+.kpi-good {
+  border-top: 4px solid #0ca30c;
+}
+.kpi-warning {
+  border-top: 4px solid #fab219;
+}
+.kpi-critical {
+  border-top: 4px solid #d03b3b;
+}
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 16px;
+  margin: 16px 0;
+  align-items: start;
+}
+.chart-card {
+  min-width: 0;
+}
+.chart-card > p {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.chart-wide {
+  grid-column: 1 / -1;
+}
+.chart-empty {
+  padding: 24px 0;
+  text-align: center;
+}
+.chart-table summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-size: 0.85rem;
+  margin-top: 10px;
+}
+.chart-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+.chart-table th,
+.chart-table td {
+  text-align: left;
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--line);
+}
+.bar-list,
+.chart-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.bar-list li {
+  display: grid;
+  grid-template-columns: minmax(80px, 32%) 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 5px 0;
+  font-size: 0.88rem;
+}
+.bar-list li > span {
+  overflow-wrap: anywhere;
+}
+.bar-list strong {
+  min-width: 3.2em;
+  text-align: right;
+}
+.bar-track {
+  height: 12px;
+  background: #eef3f3;
+  border-radius: 0 4px 4px 0;
+}
+.bar-track div {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 0 4px 4px 0;
+}
+.stack-track {
+  display: flex;
+  gap: 2px;
+  height: 16px;
+}
+.stack-track div {
+  flex-basis: 0;
+  min-width: 2px;
+}
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 0.82rem;
+  margin-bottom: 8px;
+}
+.chart-legend.column {
+  flex-direction: column;
+}
+.chart-legend span {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 6px;
+}
+.donut {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.donut svg {
+  width: 170px;
+  height: 170px;
+}
+.donut-total {
+  font-size: 30px;
+  font-weight: 700;
+  fill: var(--ink);
+}
+.donut-caption {
+  font-size: 11px;
+  fill: var(--muted);
+}
+.chart-readout {
+  font-size: 0.82rem;
+  color: var(--muted);
+  min-height: 1.4em;
+}
+.column-plot {
+  display: flex;
+  gap: 2px;
+  height: 150px;
+  border-bottom: 1px solid var(--line);
+}
+.column-plot button {
+  flex: 1;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  width: auto;
+  padding: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+.column-plot button:hover,
+.column-plot button.active {
+  background: #eef3f3;
+}
+.column-plot i {
+  display: block;
+  width: 70%;
+  max-width: 24px;
+  background: var(--accent);
+  border-radius: 4px 4px 0 0;
+}
+.column-axis {
+  display: flex;
+  gap: 2px;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+.column-axis {
+  overflow: hidden;
+}
+.column-axis span {
+  flex: 1;
+  white-space: nowrap;
+  overflow: visible;
+  min-width: 0;
+}
+.scatter svg {
+  width: 100%;
+}
+.scatter line {
+  stroke: var(--line);
+}
+.scatter text {
+  font-size: 11px;
+  fill: var(--muted);
+}
+.scatter circle {
+  stroke: #fff;
+  stroke-width: 2;
+}
+.chart-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: end;
+}
+/* Las listas largas del panel se recorren dentro de su tarjeta. */
+#dashboard-indicator-detail > .stack,
+.activity-scroll > .stack {
+  max-height: 420px;
+  overflow: auto;
+}

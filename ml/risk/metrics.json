@@ -1,0 +1,359 @@
+{
+  "trained_at": "2026-12-22T16:22:12+00:00",
+  "sklearn": "1.10.0",
+  "data_sha256": {
+    "nyc.csv": "a1d99047ba9d5e7175069a783b6c27a0965f2dce0b51ba9a922c4c955802ca68",
+    "pluto.csv": "72604a0a97c1a85191ba5931da62e6cdf24dfcb0757ec76b3191d61a3953e61a"
+  },
+  "train_cycles": [
+    7,
+    8
+  ],
+  "test_cycle": 9,
+  "missing_share": {
+    "previous_result": 0.1617496924164289,
+    "year_built": 0.027905028664171095,
+    "floors": 0.03238135127352687,
+    "materials": 0.13641004162194706
+  },
+  "with_history": {
+    "train_rows": 24868,
+    "test_rows": 13333,
+    "parameters": {
+      "max_iter": 50,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 7
+    },
+    "test_classes": {
+      "safe": 4324,
+      "swarmp": 5703,
+      "unsafe": 3306
+    },
+    "model": {
+      "accuracy": 0.4429610740268507,
+      "balanced_accuracy": 0.40710149545101987,
+      "macro_f1": 0.40856806346566216,
+      "unsafe_recall": 0.19237749546279492,
+      "unsafe_precision": 0.8206451612903226,
+      "confusion": [
+        [
+          1875,
+          2381,
+          68
+        ],
+        [
+          2237,
+          3395,
+          71
+        ],
+        [
+          936,
+          1734,
+          636
+        ]
+      ],
+      "log_loss": 1.009565473210941,
+      "unsafe_auc": 0.6932296562137643
+    },
+    "logistic": {
+      "accuracy": 0.4410860271506788,
+      "balanced_accuracy": 0.4094663901493705,
+      "macro_f1": 0.41272445074049147,
+      "unsafe_recall": 0.2247428917120387,
+      "unsafe_precision": 0.617109634551495,
+      "confusion": [
+        [
+          1837,
+          2243,
+          244
+        ],
+        [
+          2185,
+          3301,
+          217
+        ],
+        [
+          920,
+          1643,
+          743
+        ]
+      ],
+      "log_loss": 1.0500015153248519,
+      "unsafe_auc": 0.661740448399726
+    },
+    "majority": {
+      "accuracy": 0.4277356933923348,
+      "balanced_accuracy": 0.3333333333333333,
+      "macro_f1": 0.1997268333683547,
+      "unsafe_recall": 0.0,
+      "unsafe_precision": 0.0,
+      "confusion": [
+        [
+          0,
+          4324,
+          0
+        ],
+        [
+          0,
+          5703,
+          0
+        ],
+        [
+          0,
+          3306,
+          0
+        ]
+      ]
+    },
+    "same_as_before": {
+      "accuracy": 0.38775969399234983,
+      "balanced_accuracy": 0.3584766574994416,
+      "macro_f1": 0.36293954035749376,
+      "unsafe_recall": 0.17271627344222626,
+      "unsafe_precision": 0.9896013864818024,
+      "confusion": [
+        [
+          1722,
+          2599,
+          3
+        ],
+        [
+          2823,
+          2877,
+          3
+        ],
+        [
+          885,
+          1850,
+          571
+        ]
+      ]
+    },
+    "test_rows_with_history": 10737,
+    "with_history_only": {
+      "model": {
+        "accuracy": 0.4597187296265251,
+        "balanced_accuracy": 0.41962586398366636,
+        "macro_f1": 0.42711231221807244,
+        "unsafe_recall": 0.23147792706333972,
+        "unsafe_precision": 0.8577524893314367,
+        "confusion": [
+          [
+            1321,
+            2120,
+            50
+          ],
+          [
+            1579,
+            3012,
+            50
+          ],
+          [
+            639,
+            1363,
+            603
+          ]
+        ],
+        "log_loss": 0.9990696739719702,
+        "unsafe_auc": 0.6814339313043043
+      },
+      "same_as_before": {
+        "accuracy": 0.3826022166340691,
+        "balanced_accuracy": 0.36784725705355076,
+        "macro_f1": 0.37743814276914095,
+        "unsafe_recall": 0.21919385796545104,
+        "unsafe_precision": 0.9896013864818024,
+        "confusion": [
+          [
+            1722,
+            1766,
+            3
+          ],
+          [
+            2823,
+            1815,
+            3
+          ],
+          [
+            885,
+            1149,
+            571
+          ]
+        ]
+      }
+    },
+    "unsafe_calibration": [
+      {
+        "rows": 2664,
+        "predicted": 0.10216003471875588,
+        "observed": 0.11148648648648649
+      },
+      {
+        "rows": 2669,
+        "predicted": 0.1320516167045441,
+        "observed": 0.18171599850131134
+      },
+      {
+        "rows": 2648,
+        "predicted": 0.1812629299403938,
+        "observed": 0.19184290030211482
+      },
+      {
+        "rows": 2679,
+        "predicted": 0.23051160501737278,
+        "observed": 0.2799552071668533
+      },
+      {
+        "rows": 2673,
+        "predicted": 0.4124553727313173,
+        "observed": 0.47362514029180697
+      }
+    ],
+    "importance": {
+      "previous_result": 0.12603264195466543,
+      "building_age": 0.017848384599909874,
+      "floors": 0.0025193114433820886,
+      "material_masonry": 0.0008864996727743435,
+      "material_natural_stone": 1.0046831795129663e-05,
+      "material_terra_cotta": -0.0005273333771825151,
+      "material_cast_stone": 4.790904310203459e-06,
+      "material_concrete": -1.3693286086047251e-05,
+      "material_stucco": -3.083036156095176e-05,
+      "material_metal": 0.00038865626269948275,
+      "material_glass": -3.573067099216232e-05,
+      "material_other": 0.0006813788819717281
+    }
+  },
+  "without_history": {
+    "train_rows": 24868,
+    "test_rows": 13333,
+    "parameters": {
+      "max_iter": 50,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 7
+    },
+    "test_classes": {
+      "safe": 4324,
+      "swarmp": 5703,
+      "unsafe": 3306
+    },
+    "model": {
+      "accuracy": 0.40928523213080326,
+      "balanced_accuracy": 0.3560552622141817,
+      "macro_f1": 0.3277824359185338,
+      "unsafe_recall": 0.05898366606170599,
+      "unsafe_precision": 0.45243619489559167,
+      "confusion": [
+        [
+          1547,
+          2685,
+          92
+        ],
+        [
+          1844,
+          3715,
+          144
+        ],
+        [
+          778,
+          2333,
+          195
+        ]
+      ],
+      "log_loss": 1.0757820270680456,
+      "unsafe_auc": 0.6072387976540775
+    },
+    "logistic": {
+      "accuracy": 0.4020100502512563,
+      "balanced_accuracy": 0.35717011466535314,
+      "macro_f1": 0.33701477159397225,
+      "unsafe_recall": 0.08106473079249849,
+      "unsafe_precision": 0.4123076923076923,
+      "confusion": [
+        [
+          1745,
+          2433,
+          146
+        ],
+        [
+          2120,
+          3347,
+          236
+        ],
+        [
+          880,
+          2158,
+          268
+        ]
+      ],
+      "log_loss": 1.0976381783816471,
+      "unsafe_auc": 0.5364503288187834
+    },
+    "majority": {
+      "accuracy": 0.4277356933923348,
+      "balanced_accuracy": 0.3333333333333333,
+      "macro_f1": 0.1997268333683547,
+      "unsafe_recall": 0.0,
+      "unsafe_precision": 0.0,
+      "confusion": [
+        [
+          0,
+          4324,
+          0
+        ],
+        [
+          0,
+          5703,
+          0
+        ],
+        [
+          0,
+          3306,
+          0
+        ]
+      ]
+    },
+    "unsafe_calibration": [
+      {
+        "rows": 2644,
+        "predicted": 0.11865647333440936,
+        "observed": 0.13010590015128592
+      },
+      {
+        "rows": 2640,
+        "predicted": 0.16304667591807095,
+        "observed": 0.22765151515151516
+      },
+      {
+        "rows": 2681,
+        "predicted": 0.19147433465525515,
+        "observed": 0.25923162998881016
+      },
+      {
+        "rows": 2700,
+        "predicted": 0.20902269792814346,
+        "observed": 0.2803703703703704
+      },
+      {
+        "rows": 2668,
+        "predicted": 0.27499080836400286,
+        "observed": 0.34070464767616193
+      }
+    ],
+    "importance": {
+      "building_age": 0.02373789297232638,
+      "floors": 0.004609480100623254,
+      "material_masonry": 0.0019367723713141771,
+      "material_natural_stone": 0.00017734626959162725,
+      "material_terra_cotta": -0.0005743700978289912,
+      "material_cast_stone": 0.0,
+      "material_concrete": 4.686248941543347e-05,
+      "material_stucco": -0.00023361415480054325,
+      "material_metal": 0.0004668271588904371,
+      "material_glass": 0.0006014511817878266,
+      "material_other": 0.001405638125299502
+    }
+  },
+  "version": "nyc-a1d99047-2026-12-22",
+  "model_bytes": 86360
+}

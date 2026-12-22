@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cota3D · Visor de ensayos de detección</title>
+<style>
+:root{color-scheme:light;--ink:#26353a;--sub:#647477;--dark:#182b2d;--accent:#086d68;--line:#dce4e2;--bg:#f3f6f5;--white:#fff;--radius:12px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 'Segoe UI',Arial,sans-serif;color:var(--ink)}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #33b3a9;outline-offset:3px}h1,h2,h3,p{margin:0}button{color:inherit}.layout{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}.sidebar{background:var(--dark);color:#e7f3f0;padding:22px 15px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}.brand{font-size:28px;font-weight:750;letter-spacing:-.07em;padding:0 10px;line-height:1}.brand span{color:#73d8ca}.side-description{color:#a4b9b5;font-size:12px;margin:9px 10px 22px}.side-label{font-size:10px;color:#9cb6b2;text-transform:uppercase;letter-spacing:.12em;padding:0 10px;margin-bottom:8px}.nav{display:grid;gap:5px;overflow:auto;min-height:0;padding:2px 3px 12px;scrollbar-color:#52716d transparent}.photo-button{background:transparent;border:1px solid transparent;border-radius:8px;padding:7px;display:grid;grid-template-columns:46px minmax(0,1fr);align-items:center;gap:9px;text-align:left;color:#d8e5e1;min-height:56px}.photo-button:hover{background:#2c4443}.photo-button.active{background:#365653;border-color:#71b6a9;color:#fff}.photo-button img,.photo-placeholder{display:block;width:46px;height:46px;border-radius:5px;object-fit:cover;background:#3f5653}.photo-button strong{display:block;font-size:13px}.photo-button small{display:block;color:#abc4bf;font-size:11px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.side-bottom{margin-top:auto;padding:14px 10px 4px;border-top:1px solid #3c5250;color:#adc2bd;font-size:11px}.main{min-width:0;padding:26px 30px 38px;max-width:1900px;width:100%;margin:auto}.header{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-bottom:22px}.eyebrow{color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;margin-bottom:4px}.header h1{font-size:clamp(25px,3vw,36px);line-height:1.1;letter-spacing:-.045em}.header p{margin-top:8px;color:var(--sub);font-size:13px}.badge{display:inline-flex;align-items:center;gap:6px;border-radius:24px;padding:6px 10px;white-space:nowrap;font-size:12px;font-weight:600;background:#e4eeeb;color:#2f6660}.badge:before{content:'';width:7px;height:7px;background:#399486;border-radius:50%}.model-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:16px}.model{min-width:0;text-align:left;border:1px solid var(--line);padding:11px 10px;background:var(--white);border-radius:9px;transition:.15s;border-bottom:3px solid #d9e4df}.model:hover{border-color:#8db6ad}.model.selected{border-color:#16857a;border-bottom-color:#16857a;background:#edf7f4;box-shadow:0 0 0 1px #16857a}.model-name{font-size:12px;font-weight:650;white-space:normal;overflow-wrap:anywhere;line-height:1.24;min-height:30px;display:block}.model-stat{font-size:18px;font-weight:700;letter-spacing:-.025em}.model-sub{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;color:var(--sub)}.inspect{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:16px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);min-width:0;overflow:hidden;box-shadow:0 2px 6px #283e3510}.panel-header{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line)}h2{font-size:17px;letter-spacing:-.02em}h3{font-size:14px;letter-spacing:-.01em}.panel-header p{font-size:12px;color:var(--sub);margin-top:2px;word-break:break-word}.controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);background:#f8faf9;font-size:12px}.controls label{display:flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap}.controls input{accent-color:var(--accent);margin:0}.controls button{border:1px solid var(--line);background:white;border-radius:5px;padding:2px 8px;min-width:27px}.zoom{display:flex;align-items:center;gap:5px;margin-left:auto}.zoom-value{min-width:37px;text-align:center;font-size:11px}.viewport{background:#222f30;overflow:auto;max-height:73vh;min-height:220px;scrollbar-color:#7c9290 #293c3b}.stage{position:relative;margin:auto;width:100%;aspect-ratio:1/1;isolation:isolate;line-height:0;background:#253536}.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}.stage .overlay{z-index:2}.stage .truth{z-index:3}.stage .box{position:absolute;z-index:4;outline:2px solid var(--c);box-shadow:0 0 4px #000;cursor:pointer;padding:0;background:transparent;border:0}.stage .box:hover,.stage .box.highlight{box-shadow:0 0 0 3px white,0 0 9px black}.box span{position:absolute;top:0;left:0;background:var(--c);color:#1d2320;min-width:20px;padding:1px 4px;white-space:nowrap;font-size:12px;line-height:1.2;font-weight:700}.stage .hidden{display:none}.image-footer{padding:10px 13px;display:flex;flex-wrap:wrap;gap:10px 16px;color:var(--sub);font-size:11px;border-top:1px solid var(--line)}.legend-item{display:inline-flex;align-items:center;gap:5px}.dot{width:10px;height:10px;border-radius:3px;background:var(--c);display:inline-block;flex:none}.dot.reference{border:2px solid #00a9b8;background:#eefcfc}.reference-status{font-size:11px;font-weight:650;color:#366666;white-space:nowrap}.details{padding:15px}.result-title{font-size:18px;line-height:1.2;overflow-wrap:anywhere;margin:0 0 2px}.muted{color:var(--sub);font-size:12px}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:13px 0 15px}.metric{background:#f4f7f6;border:1px solid #e5edeb;border-radius:7px;padding:9px 10px;min-height:69px}.metric .label{display:block;font-size:11px;color:var(--sub);line-height:1.2}.metric b{display:block;font-weight:700;font-size:21px;letter-spacing:-.03em;line-height:1.45}.metric em{font-style:normal;font-size:10px;display:block;color:var(--sub)}.metric.dice{background:#e8f5f1;border-color:#d4ebe4}.metric.dice b{color:#086d68}.findings-title{display:flex;justify-content:space-between;align-items:center;margin:16px 0 9px}.findings{display:grid;gap:7px}.finding{width:100%;display:grid;grid-template-columns:25px minmax(0,1fr) 20px;align-items:start;gap:8px;background:white;border:1px solid #e3eae8;border-radius:7px;padding:9px;text-align:left}.finding:hover,.finding.active{border-color:#70b7aa;background:#eff8f5}.finding.off{opacity:.48}.ordinal{background:var(--c);color:#202d2d;border-radius:4px;display:grid;place-items:center;width:24px;height:24px;font-weight:750;font-size:12px}.finding strong{font-size:13px;display:block;line-height:1.2}.finding p{font-size:12px;color:var(--sub);margin:3px 0;overflow-wrap:anywhere}.finding small{font-size:10px;color:var(--sub)}.visibility{font-size:15px;color:#3b7c70}.notice{background:#f6f8f7;color:#56696a;border-radius:7px;padding:11px;font-size:12px;line-height:1.45}.notice.warn{background:#fffaec;color:#8b5f19;margin:8px 0}.raw{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:12px;color:#526964}.raw summary{cursor:pointer}.raw pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:Consolas,monospace;font-size:11px;max-height:200px;overflow:auto;background:#f5f8f7;padding:8px}.comparison{margin-top:18px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:840px;font-size:12px}th{background:#f6f9f8;text-align:left;font-weight:600;color:#647472;white-space:nowrap;font-size:11px}th,td{padding:10px 13px;border-bottom:1px solid #e5ebe8}td{font-variant-numeric:tabular-nums;white-space:nowrap}tr:last-child td{border-bottom:0}tbody tr:hover{background:#f7fbf9}tbody tr.active{background:#e8f5f1}td:first-child{font-weight:650}td button{padding:0;border:0;background:none;text-align:left;text-decoration:underline;text-underline-offset:3px;color:var(--accent)}.fraction{color:#75837d;font-size:10px;margin-left:3px}.notes{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;padding:15px 16px;font-size:12px;color:var(--sub);border-top:1px solid var(--line)}.notes strong{display:block;color:var(--ink);font-size:13px;margin-bottom:3px}.footer{margin:18px 0 0;color:var(--sub);font-size:11px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media(max-width:1200px){.layout{grid-template-columns:195px minmax(0,1fr)}.main{padding:21px 18px}.model-strip{grid-template-columns:repeat(3,minmax(0,1fr))}.model-name{min-height:14px}.inspect{grid-template-columns:minmax(0,1fr) minmax(260px,.85fr)}}@media(max-width:900px){.layout{grid-template-columns:155px minmax(0,1fr)}.sidebar{padding:17px 7px}.brand{font-size:24px}.photo-button{grid-template-columns:35px 1fr;gap:6px}.photo-button img,.photo-placeholder{width:35px;height:35px}.inspect{grid-template-columns:1fr}.header{align-items:flex-start;flex-wrap:wrap}.main{padding:16px 12px}.viewport{max-height:70vh}.notes{grid-template-columns:1fr}}@media(max-width:550px){.layout{display:block}.sidebar{position:static;height:auto;padding:14px}.side-description,.side-label,.side-bottom{display:none}.nav{margin:12px 0 0;display:flex;overflow:auto;padding:0 0 5px;gap:5px}.photo-button{display:flex;flex-direction:column;gap:3px;flex:0 0 62px}.photo-button img,.photo-placeholder{width:47px;height:47px}.photo-button small{display:none}.model-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.header h1{font-size:25px}.header p{font-size:12px}.reference-status{white-space:normal}.controls{gap:7px}.notes{display:block}.notes>div+div{margin-top:10px}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand">Cota<span>3D</span></div><div class="side-description">Inspección visual · Ensayo de segmentación</div><div class="side-label">Recortes de evaluación</div><nav class="nav" id="photos" aria-label="Fotografías disponibles"></nav><div class="side-bottom" id="side-summary"></div></aside>
+  <main class="main">
+    <header class="header"><div><div class="eyebrow">Ensayo comparativo de modelos</div><h1>Visor de detección de daños</h1><p>Fotografías de fachadas y estructuras · Qwen + SAM2 y OpenCrack</p></div><span class="badge" id="coverage"></span></header>
+    <div class="model-strip" id="models" aria-label="Modelos disponibles"></div>
+    <section class="inspect">
+      <div class="panel"><div class="panel-header"><div><h2 id="photo-title"></h2><p id="photo-path"></p></div><span class="reference-status" id="reference-status"></span></div>
+        <div class="controls"><label><input type="checkbox" id="show-masks" checked> Máscaras</label><label><input type="checkbox" id="show-boxes" checked> Recuadros</label><label><input type="checkbox" id="show-truth"> Referencia real</label><div class="zoom"><button id="zoom-out" title="Reducir ampliación" aria-label="Reducir ampliación">−</button><span id="zoom-label" class="zoom-value">100%</span><button id="zoom-in" title="Ampliar imagen" aria-label="Ampliar imagen">+</button><button id="zoom-reset" title="Ajustar imagen">Ajustar</button></div></div>
+        <div class="viewport" id="viewport"><div class="stage" id="stage"></div></div><div class="image-footer" id="legend"></div></div>
+      <aside class="panel"><div class="panel-header"><h2>Resultado del modelo</h2><span id="result-status" class="badge"></span></div><div class="details" id="details" aria-live="polite"></div></aside>
+    </section>
+    <section class="panel comparison"><div class="panel-header"><div><h2>Comparación por fotografía</h2><p>Seleccione un modelo para inspeccionar su resultado visual.</p></div></div><div class="table-wrap"><table><thead><tr><th>Modelo</th><th>Detección</th><th>Segmentación SAM2</th><th>Tiempo total</th><th>Hallazgos</th><th>Dice de referencia</th></tr></thead><tbody id="photo-table"></tbody></table></div></section>
+    <section class="panel comparison"><div class="panel-header"><div><h2>Resumen de los 12 recortes</h2><p>Media de las ejecuciones disponibles, por modelo y clase anotada.</p></div></div><div class="table-wrap"><table><thead><tr><th>Modelo</th><th>Procesados</th><th>Detección (media)</th><th>SAM2 (media)</th><th>Total (media)</th><th>Dice fisuras · 2</th><th>Dice pérdida material · 3</th></tr></thead><tbody id="summary-table"></tbody></table></div><div class="notes"><div><strong>Coincidencia de máscaras (Dice)</strong>2 × píxeles en común ÷ (píxeles predichos + píxeles reales). El 100 % indica coincidencia exacta. Se usa la unión de las máscaras de la clase anotada y el promedio por fotografía evaluable. Los recortes 06–12 carecen de referencia y se evalúan visualmente. OpenCrack segmenta exclusivamente fisuras.</div><div><strong>Tiempo por fotografía</strong>Para Qwen + SAM2, se suma la inferencia de Qwen y el procesamiento completo de SAM2, incluida la codificación de imagen. OpenCrack reporta su propio tiempo de inferencia. La carga inicial de Qwen se muestra aparte. Se omiten del promedio las mediciones pendientes.</div></div></section>
+    <section class="panel" style="padding:20px;margin-top:18px" id="vuelo">
+      <h2>Descenso simulado · Fachada 11</h2>
+      <p>El marcador señala una posible pérdida de pintura detectada por Qwen3-VL 4B y delimitada por SAM 2.1. La cámara recorre una fotografía de Agisoft. La máscara se mueve con la imagen y queda pendiente de revisión.</p>
+      <video style="width:100%;max-height:65vh;background:#162033;border-radius:9px" controls muted playsinline preload="metadata" src="VIDEO_DATA"></video>
+    </section>
+    <section class="panel" style="padding:20px;margin-top:18px">
+      <h2>¿Qué cambió al conservar el detalle?</h2>
+      <p>Dice medio en la misma zona. Se proyectaron las máscaras de las fotos reducidas sobre el recorte original para compararlas con las predicciones nuevas. Cada flecha va de foto reducida a recorte nativo.</p>
+      <div style="overflow:auto"><table><thead><tr><th>Qwen + SAM 2.1</th><th>Fisuras · 2</th><th>Pérdida de material · 3</th></tr></thead>
+      <tbody>
+      <tr><td>VL 4B</td><td>15,28 → 16,30 %</td><td>74,42 → 88,78 %</td></tr>
+      <tr><td>VL 8B</td><td>14,53 → 9,62 %</td><td>43,19 → 8,73 %</td></tr>
+      <tr><td>3.5 4B</td><td>13,45 → 10,92 %</td><td>45,77 → 33,89 %</td></tr>
+      <tr><td>3.5 9B</td><td>34,25 → 11,98 %</td><td>64,30 → 28,72 %</td></tr>
+      <tr><td>3.5 4B 3D Coder</td><td>13,94 → 10,81 %</td><td>23,24 → 21,28 %</td></tr>
+      </tbody></table></div>
+      <h2 style="margin-top:20px">Control de fisuras · 24 fotografías completas</h2>
+      <p>RESERVE_DATA</p>
+    </section>
+    <footer class="footer">Recortes de 1024 × 1024 px seleccionados en los originales. Fuentes de las fotos 01–05, CUBIT-InSeg. Fotos 06–10, Wikimedia Commons. Foto 11, Agisoft. Foto 12, Monstera Production en Pexels, segundo 10. Los resultados son experimentales.</footer>
+  </main>
+</div>
+<script>
+const data = /*REPORT_DATA*/;
+const labels={crack:'Fisura',spalling:'Pérdida de material',stain:'Mancha',peeling_paint:'Pintura desprendida',biological_growth:'Crecimiento biológico',efflorescence:'Eflorescencia'};
+const names=['Qwen3-VL 4B','Qwen3-VL 8B','Qwen3.5 4B','Qwen3.5 9B','Qwen3.5 4B 3D-Coder','OpenCrack'];
+const state={photo:0,model:0,zoom:1,excluded:new Set(),highlight:null};
+const $=id=>document.getElementById(id);
+const isNumber=value=>typeof value==='number'&&Number.isFinite(value);
+const sec=value=>isNumber(value)?value.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' s':'—';
+const pct=value=>isNumber(value)?(value*100).toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1})+' %':'—';
+const mean=values=>{values=values.filter(isNumber);return values.length?values.reduce((sum,v)=>sum+v,0)/values.length:null;};
+const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const currentPhoto=()=>data.photos[state.photo];
+const currentResult=()=>currentPhoto()?.results[state.model];
+const isOpen=index=>index===data.models.length-1;
+function samTime(result,index){if(!result||isOpen(index))return null;if(isNumber(result.sam))return result.sam;return result.items?.length===0&&!result.issues?.length?0:null;}
+function totalTime(result,index){if(!result||!isNumber(result.seconds))return null;if(isOpen(index))return result.seconds;let sam=samTime(result,index);return isNumber(sam)?result.seconds+sam:null;}
+function className(value){return labels[value]||value||'Sin referencia';}
+function refValue(photo,result,index){if(!photo.referenceClass||!result||!isNumber(result.dice)||isOpen(index)&&photo.referenceClass!=='crack')return null;return result.dice;}
+function selectPhoto(index){state.photo=index;state.zoom=1;state.excluded.clear();state.highlight=null;render();}
+function selectModel(index){state.model=index;state.excluded.clear();state.highlight=null;render();}
+function renderSidebar(){
+  $('photos').innerHTML=data.photos.map((photo,index)=>`<button type="button" class="photo-button ${index===state.photo?'active':''}" data-photo="${index}" aria-current="${index===state.photo?'true':'false'}">${photo.preview?`<img src="${photo.preview}" alt="">`:'<span class="photo-placeholder"></span>'}<span><strong>Recorte ${photo.number}</strong><small>${escapeHtml(className(photo.referenceClass))}</small></span></button>`).join('');
+  $('photos').querySelectorAll('[data-photo]').forEach(el=>el.onclick=()=>selectPhoto(+el.dataset.photo));
+  $('side-summary').textContent=`${data.photos.length} fotografías · ${data.photos.filter(p=>p.referenceClass).length} con anotación de referencia`;
+}
+function renderModels(photo){
+  $('models').innerHTML=data.models.map((model,index)=>{let r=photo.results[index];let score=refValue(photo,r,index);return `<button type="button" class="model ${index===state.model?'selected':''}" data-model="${index}" title="${escapeHtml(model)}" aria-pressed="${index===state.model}"><span class="model-name">${escapeHtml(names[index])}</span><span class="model-stat">${isNumber(score)?pct(score):sec(totalTime(r,index))}</span><span class="model-sub">${isNumber(score)?'Dice · '+sec(totalTime(r,index)):r?'Tiempo completo':'Pendiente'}</span></button>`;}).join('');
+  $('models').querySelectorAll('[data-model]').forEach(el=>el.onclick=()=>selectModel(+el.dataset.model));
+}
+function stageImage(src,css,other=''){return src?`<img class="${css}" alt="" src="${src}" ${other}>`:'';}
+function renderStage(photo,result){
+  const stage=$('stage');
+  let content=stageImage(photo.image,'original');
+  if(isOpen(state.model)){content+=stageImage(result?.openMask,'overlay','data-mask="open"');}
+  else result?.items?.forEach((item,index)=>{
+    content+=stageImage(item.mask,'overlay',`data-mask="${index}"`);
+    const [x,y,u,v]=item.bbox_2d;
+    const color=data.colors[item.label]||'#ffffff';
+    content+=`<button type="button" class="box" data-box="${index}" style="left:${x/10}%;top:${y/10}%;width:${(u-x)/10}%;height:${(v-y)/10}%;--c:${color}" title="${escapeHtml(className(item.label))}" aria-label="Hallazgo ${index+1}: ${escapeHtml(className(item.label))}"><span>${index+1}</span></button>`;
+  });
+  content+=stageImage(photo.truth,'truth');
+  stage.innerHTML=content;
+  stage.querySelectorAll('[data-box]').forEach(button=>{button.onclick=()=>{state.highlight=+button.dataset.box;applyVisibility();};});
+  $('show-truth').disabled=!photo.truth;$('show-boxes').disabled=isOpen(state.model);
+  updateZoom();applyVisibility();
+  const cats=isOpen(state.model)?(result?.openMask?['crack']:[]):[...new Set(result?.items?.map(item=>item.label)||[])];
+  $('legend').innerHTML=cats.map(cat=>`<span class="legend-item"><span class="dot" style="--c:${data.colors[cat]||'#a0aaa9'}"></span>${escapeHtml(className(cat))}</span>`).join('')+(photo.truth?'<span class="legend-item"><span class="dot reference"></span>Contorno de referencia real</span>':'')+(!cats.length&&!photo.truth?'<span>Fotografía original</span>':'');
+}
+function applyVisibility(){
+  $('stage').querySelectorAll('[data-mask]').forEach(el=>el.classList.toggle('hidden',!$('show-masks').checked||state.excluded.has(+el.dataset.mask)));
+  $('stage').querySelectorAll('[data-box]').forEach(el=>{el.classList.toggle('hidden',!$('show-boxes').checked||state.excluded.has(+el.dataset.box));el.classList.toggle('highlight',state.highlight===+el.dataset.box);});
+  $('stage').querySelector('.truth')?.classList.toggle('hidden',!$('show-truth').checked);
+  $('details').querySelectorAll('[data-finding]').forEach(el=>{const k=+el.dataset.finding;el.classList.toggle('off',state.excluded.has(k));el.classList.toggle('active',state.highlight===k);el.setAttribute('aria-pressed',String(!state.excluded.has(k)));el.querySelector('.visibility').textContent=state.excluded.has(k)?'○':'●';});
+}
+function updateZoom(){ $('stage').style.width=`min(${state.zoom*100}%, ${state.zoom*70}vh)`;$('zoom-label').textContent=Math.round(state.zoom*100)+'%'; }
+function metric(label,value,description='',css=''){return `<div class="metric ${css}"><span class="label">${escapeHtml(label)}</span><b>${escapeHtml(value)}</b>${description?`<em>${escapeHtml(description)}</em>`:''}</div>`;}
+function renderDetails(photo,result){
+  let open=isOpen(state.model), title=escapeHtml(data.models[state.model]);
+  $('result-status').textContent=result?(open?(result.openMask?'Segmentado':'Máscara pendiente'):(result.items?.length&&result.items.some(it=>!it.mask)?'Máscara pendiente':'Procesado')):'Pendiente';
+  let content=`<h3 class="result-title">${title}</h3><p class="muted">${open?'Segmentación especializada de fisuras':'Detección visual Qwen y segmentación por cajas con SAM2'}</p>`;
+  if(!result){$('details').innerHTML=content+'<p class="notice" style="margin-top:14px">El resultado de esta fotografía todavía no está disponible.</p>';return;}
+  let dice=refValue(photo,result,state.model), sam=samTime(result,state.model), samLabel=sam===0?'No aplica':sec(sam);
+  content+=`<div class="metrics">${metric(open?'Inferencia OpenCrack':'Inferencia Qwen',sec(result.seconds))}${metric('Tiempo de SAM2',open?'No aplica':samLabel)}${metric('Tiempo completo',sec(totalTime(result,state.model)))}${metric('Dice · '+(photo.referenceClass?className(photo.referenceClass):'sin referencia'),pct(dice),open&&photo.referenceClass==='spalling'?'Clase fuera de su alcance':!photo.referenceClass?'No evaluable':isNumber(dice)?'Coincidencia espacial':'Pendiente','dice')}</div>`;
+  if(!open&&isNumber(result.load))content+=`<p class="muted">Carga inicial del modelo: ${sec(result.load)} (fuera del tiempo por recorte).</p>`;
+  if(open){content+='<div class="findings-title"><h3>Segmentación de fisuras</h3></div><p class="notice">La máscara representa los píxeles identificados como fisura. OpenCrack no produce recuadros ni descripciones individuales.</p>';}
+  else{
+    content+=`<div class="findings-title"><h3>Hallazgos (${result.items.length})</h3><small class="muted">Activar / ocultar</small></div>`;
+    if(result.items.length)content+='<div class="findings">'+result.items.map((item,index)=>`<button type="button" class="finding" data-finding="${index}" aria-pressed="true"><span class="ordinal" style="--c:${data.colors[item.label]||'#e1e8e6'}">${index+1}</span><span><strong>${escapeHtml(className(item.label))}</strong><p>${escapeHtml(item.evidence||'Sin descripción disponible')}</p><small>${item.mask?'Máscara disponible':'Máscara pendiente'} · [${item.bbox_2d.join(', ')}]</small></span><span class="visibility">●</span></button>`).join('')+'</div>';
+    else content+='<p class="notice">El modelo no reportó hallazgos.</p>';
+    if(result.issues?.length)content+=`<p class="notice warn">${result.issues.map(escapeHtml).join('<br>')}</p>`;
+    if(result.raw)content+=`<details class="raw"><summary>Respuesta original del modelo</summary><pre>${escapeHtml(result.raw)}</pre></details>`;
+  }
+  $('details').innerHTML=content;
+  $('details').querySelectorAll('[data-finding]').forEach(el=>el.onclick=()=>{let i=+el.dataset.finding;if(state.excluded.has(i)){state.excluded.delete(i);state.highlight=i;}else{state.excluded.add(i);state.highlight=null;}applyVisibility();});
+  applyVisibility();
+}
+function renderTables(photo){
+  $('photo-table').innerHTML=data.models.map((model,index)=>{const r=photo.results[index];const open=isOpen(index);const sam=samTime(r,index);const score=refValue(photo,r,index);return `<tr class="${index===state.model?'active':''}"><td><button data-model="${index}">${escapeHtml(names[index])}</button></td><td>${sec(r?.seconds)}</td><td>${open?'No aplica':sam===0?'No aplica':sec(sam)}</td><td>${sec(totalTime(r,index))}</td><td>${open?'—':r?.items?.length??'—'}</td><td>${pct(score)}</td></tr>`;}).join('');
+  $('photo-table').querySelectorAll('[data-model]').forEach(el=>el.onclick=()=>selectModel(+el.dataset.model));
+  const ratio=(value,count)=>`${pct(value)}${count?` <small class="fraction">(${count})</small>`:''}`;
+  $('summary-table').innerHTML=data.models.map((model,index)=>{const rows=data.photos.map(p=>p.results[index]).filter(Boolean);const diceByClass=cls=>data.photos.filter(p=>p.referenceClass===cls).map(p=>refValue(p,p.results[index],index)).filter(isNumber);const c=diceByClass('crack'),s=diceByClass('spalling');return `<tr class="${index===state.model?'active':''}"><td><button data-model="${index}">${escapeHtml(names[index])}</button></td><td>${rows.length}/${data.photos.length}</td><td>${sec(mean(rows.map(r=>r.seconds)))}</td><td>${isOpen(index)?'No aplica':sec(mean(rows.map(r=>samTime(r,index))))}</td><td>${sec(mean(rows.map(r=>totalTime(r,index))))}</td><td>${ratio(mean(c),c.length)}</td><td>${isOpen(index)?'No aplica':ratio(mean(s),s.length)}</td></tr>`;}).join('');
+  $('summary-table').querySelectorAll('[data-model]').forEach(el=>el.onclick=()=>selectModel(+el.dataset.model));
+}
+function render(){
+  const photo=currentPhoto();if(!photo)return;const result=currentResult();
+  $('photo-title').textContent='Recorte '+photo.number;$('photo-path').textContent=photo.path;
+  $('photo-path').title=`Original: ${photo.size.join(' × ')} px · Recorte: [${photo.box.join(', ')}]`;
+  $('reference-status').textContent=photo.referenceClass?`Referencia: ${className(photo.referenceClass)}`:'Sin referencia anotada';
+  let reports=data.photos.reduce((sum,p)=>sum+p.results.filter(Boolean).length,0);$('coverage').textContent=`${reports} / ${data.photos.length*data.models.length} resultados`;
+  renderSidebar();renderModels(photo);renderStage(photo,result);renderDetails(photo,result);renderTables(photo);
+}
+$('show-masks').onchange=$('show-boxes').onchange=$('show-truth').onchange=applyVisibility;
+$('zoom-in').onclick=()=>{state.zoom=Math.min(4,state.zoom+.25);updateZoom();};
+$('zoom-out').onclick=()=>{state.zoom=Math.max(1,state.zoom-.25);updateZoom();};
+$('zoom-reset').onclick=()=>{state.zoom=1;updateZoom();};
+render();
+</script>
+</body>
+</html>

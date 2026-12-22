@@ -1,0 +1,16 @@
+[project]
+name="cota"
+version="0.1.0"
+requires-python=">=3.13,<3.14"
+dependencies=["opencv-python-headless<5","numpy","fastapi","psycopg[binary]","sqlalchemy","alembic","uvicorn","argon2-cffi","email-validator","python-dotenv","tzdata","reportlab==4.4.4","google-auth[requests]","scikit-learn==1.10.0","joblib"]
+
+[project.optional-dependencies]
+test=["pytest","httpx","ruff"]
+worker=["pycolmap","pillow","requests"]
+learning=["segmentation-models-pytorch==0.5.0","torch==2.8.0","torchvision==0.23.0","gdown"]
+
+[tool.pytest.ini_options]
+pythonpath=["src",".."]
+testpaths=["tests"]
+[tool.ruff]
+line-length=108

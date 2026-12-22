@@ -1,0 +1,62 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cota3D · Comparativa de visión</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f5f5;color:#182c34;font:15px/1.45 system-ui;margin:0}main{max-width:1340px;margin:auto;padding:24px}h1{font-size:clamp(26px,4vw,42px);letter-spacing:-1.4px;margin:5px 0}h2{font-size:22px;margin:26px 0 8px}small,p{color:#4a636c}b{font-variant-numeric:tabular-nums}button,select{font:inherit;color:inherit;border:1px solid #c2d2d6;background:white;border-radius:7px;padding:8px;cursor:pointer}button.active{outline:3px solid #008578}nav{display:flex;overflow:auto;gap:8px;padding:5px}nav button{padding:3px;flex:1;min-width:77px;font-size:13px}nav img{height:56px;width:100%;object-fit:cover;display:block;border-radius:4px}section{overflow:auto}table{width:100%;border-collapse:collapse;background:white;font-size:14px;text-align:left}td,th{padding:9px 12px;border-bottom:1px solid #dde5e6}th{background:#183541;color:white;font-weight:550}tr:hover{background:#e3f4f0}#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:14px;margin:14px 0}article{padding:13px;border-radius:10px;background:white;border:1px solid #dae2e3}header{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:9px}canvas{width:100%;height:265px;object-fit:contain;background:#132630;border-radius:5px;cursor:zoom-in}ul{padding:0;list-style:none}li{margin:7px 0}i{display:inline-block;width:12px;height:12px;margin-right:6px;border-radius:50%}pre{white-space:pre-wrap;overflow-wrap:anywhere}summary{cursor:pointer;color:#007065}dialog{max-width:96vw;border:0;padding:12px;border-radius:10px}dialog img{display:block;max-width:90vw;max-height:80vh}dialog::backdrop{background:#102028ce}.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#matrix td{min-width:125px;font-size:13px}#matrix td:first-child{min-width:56px}
+</style>
+<main><b>Cota3D &nbsp; / &nbsp; Inspección visual local</b><h1>Qué detectó cada modelo</h1>
+<p>12 imágenes · RTX 3060 Laptop de 6 GB · 16 GB de RAM · LM Studio · Respuestas sin corrección humana</p>
+<section id="summary"></section>
+<p>La media y la mediana incluyen la primera consulta y excluyen la carga del modelo. El tiempo de SAM se estima por imagen y modelo sumando la codificación compartida y la generación de máscaras. Dice mide el solapamiento con las máscaras de CUBIT en las fotos 01–05. Una clase omitida puntúa cero. El promedio da el mismo peso a cada foto.</p>
+<h2>Inspección por imagen</h2><nav></nav><div class="bar"><select id="mode"><option value="both">Máscaras y cajas</option><option value="box">Solo cajas Qwen</option><option value="mask">Solo máscaras SAM</option><option value="none">Original</option></select><small>Selecciona una foto y pulsa sobre cualquier vista para ampliarla.</small></div>
+<div id="grid"></div><h2>Detecciones y segundos por consulta</h2><section id="matrix"></section>
+<h2>Cómo interpretar la prueba</h2>
+<p>Las etiquetas muestran lo que propuso cada modelo. Las fotos 01 y 02 tienen referencia de fisura. Las fotos 03–05 tienen referencia de pérdida de material. Las clases adicionales carecen de evaluación. En las fotos 06–12 la revisión es visual. El crecimiento biológico y la eflorescencia son hipótesis. La 12 corresponde a un único fotograma del video en el segundo 10.</p>
+<p>Se usó cada imagen completa con lado mayor de hasta 1280 px, temperatura 0, contexto 4096 y hasta cuatro hallazgos por foto. Las cajas se solicitaron en escala 0–1000. SAM 2.1 Tiny recibió las cajas de cada modelo sin indicaciones humanas. Se combinaron las máscaras de la clase de referencia para medir Dice en la resolución evaluada. Las diferencias de velocidad incluyen la distribución de trabajo entre GPU y CPU, el tamaño de imagen y la extensión de cada respuesta.</p>
+<p>Fuentes locales · CUBIT-InSeg (validación), Wikimedia Commons, Agisoft y Monstera Production en Pexels. Informe de trabajo local.</p>
+</main><dialog><button onclick="this.parentElement.close()">Cerrar</button><img></dialog>
+<script>
+const data=/*DATA*/;
+const names=['Qwen3-VL 4B','Qwen3-VL 8B','Qwen3.5 4B','Qwen3.5 9B','Qwen3.5 4B 3D Coder'];
+const labels={crack:'Fisura',spalling:'Desprendimiento',stain:'Mancha',peeling_paint:'Descascaramiento',biological_growth:'Posible crecimiento biológico',efflorescence:'Posible eflorescencia'};
+const colors=['#ff4949','#ffa422','#12b5ff','#dd72ff','#53e878','#efdd34'];
+const q=s=>document.querySelector(s),num=x=>x.toFixed(2).replace('.',','),pct=x=>num(x*100)+' %',avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const table=(h,r)=>'<table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>';
+q('#summary').innerHTML=table(['Modelo','Fotos','Carga','Media','Mediana','Total Qwen','SAM adicional¹','Dice 01–05'],names.map((name,i)=>{
+ const a=data.map(p=>p.results[i]).filter(Boolean),t=a.map(r=>r.seconds).sort((a,b)=>a-b),u=a.filter(r=>r.sam);
+ return a.length?[name,a.length,num(a[0].load)+' s',num(avg(t))+' s',num(avg(t.slice(Math.floor((t.length-1)/2),Math.floor(t.length/2)+1)))+' s',num(avg(t)*t.length)+' s',u.length?num(avg(u.map(r=>r.sam)))+' s':'—',pct(avg(data.slice(0,5).map(p=>p.results[i]?.dice||0)))]:[name,'Sin resultados'];}));
+q('#matrix').innerHTML=table(['Foto',...names],data.map((p,n)=>[String(n+1).padStart(2,'0'),...p.results.map(r=>r?([...new Set(r.items.map(x=>esc(labels[x.label]||x.label)))].join(', ')||'Sin hallazgos')+'<br><small>'+num(r.seconds)+' s</small>':'—')]));
+let selected=0;
+function load(src){return new Promise(resolve=>{let im=new Image;im.onload=()=>resolve(im);im.src=src})}
+async function draw(c,p,r){
+ const im=await load(p.img),ctx=c.getContext('2d'),w=c.width=im.width,h=c.height=im.height,mode=q('#mode').value;
+ ctx.drawImage(im,0,0);
+ for(const [j,it] of r.items.entries()){
+ const color=colors[Object.keys(labels).indexOf(it.label)]||'#00efbb';
+ if(it.mask && ['both','mask'].includes(mode)){
+ let layer=document.createElement('canvas');layer.width=w;layer.height=h;let a=layer.getContext('2d');a.drawImage(await load(it.mask),0,0,w,h);
+ let pix=a.getImageData(0,0,w,h);for(let k=0;k<pix.data.length;k+=4)pix.data[k+3]=pix.data[k];a.putImageData(pix,0,0);a.globalCompositeOperation='source-in';a.fillStyle=color;a.fillRect(0,0,w,h);ctx.globalAlpha=.48;ctx.drawImage(layer,0,0);ctx.globalAlpha=1;
+ }
+ if(it.bbox_2d && ['both','box'].includes(mode)){
+ const [x,y,u,v]=it.bbox_2d.map((t,k)=>t*(k%2?h:w)/1000);ctx.lineWidth=4;ctx.strokeStyle=color;ctx.strokeRect(x,y,u-x,v-y);ctx.fillStyle=color;ctx.fillRect(x,y,30,30);ctx.fillStyle='#111';ctx.font='bold 23px system-ui';ctx.fillText(j+1,x+7,y+23);
+ }}
+ c.onclick=()=>{q('dialog img').src=c.toDataURL();q('dialog').showModal()}
+}
+function show(n){
+ selected=n;document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('active',i===n));
+ const p=data[n];q('#grid').replaceChildren();
+ const rows=[{items:p.truth?[{mask:p.truth,label:n<2?'crack':'spalling',evidence:'Máscara manual de CUBIT'}]:[]},...p.results];
+ rows.forEach((r,i)=>{
+ if(!r)return;
+ let el=document.createElement('article');q('#grid').append(el);
+ el.innerHTML='<header><b>'+(i?names[i-1]:p.truth?'Referencia anotada':'Original')+'</b><small>'+(i?num(r.seconds)+' s':'Foto '+(n+1))+'</small></header><canvas></canvas><small>'+(r.dice!=null?'Dice '+pct(r.dice)+' · ':'')+(r.sam?'SAM '+num(r.sam)+' s':'')+'</small><ul>'+r.items.map((it,j)=>'<li><i style="background:'+ (colors[Object.keys(labels).indexOf(it.label)]||'#00efbb')+'"></i><b>'+(j+1)+'. '+esc(labels[it.label]||it.label)+'</b> · '+esc(it.evidence)+'</li>').join('')+'</ul>'+(i?'<details><summary>Respuesta original</summary><pre>'+esc(r.raw)+'</pre></details>':'<small>'+esc(p.name)+'</small>');
+ if(r.issues?.length){
+ const note=document.createElement('p');note.textContent=r.issues.join(' · ');note.style.color='#983800';el.append(note)
+ }
+ draw(el.querySelector('canvas'),p,r);});
+}
+const note=document.createElement('p');
+note.textContent='¹ Solo consultas con cajas válidas. Cada vista conserva la respuesta original. Para SAM se tomaron los primeros cuatro hallazgos completos y se excluyeron las cajas inválidas. Los dos modelos grandes usaron un 60 % de descarga de capas a la GPU. Las 12 consultas por modelo se hicieron en orden, sin repetir las respuestas incompletas.';
+q('#summary').after(note);
+data.forEach((p,i)=>{let b=document.createElement('button');b.innerHTML='<img src="'+p.img+'">'+String(i+1).padStart(2,'0');b.onclick=()=>show(i);q('nav').append(b)});
+q('#mode').onchange=()=>show(selected);show(0);
+</script></html>

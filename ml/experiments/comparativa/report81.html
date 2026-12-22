@@ -1,0 +1,50 @@
+<!doctype html><html lang="es"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cota3D · Comparativa de detección</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f7;color:#163447;font:15px/1.45 system-ui}main{max-width:1500px;margin:auto;padding:20px 3%}header,.row,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h1,h2,p{margin:6px 0 12px}h1{letter-spacing:-1px}h2{font-size:19px}b,a{color:#067467}small{font-size:13px;color:#486276}button,select,a{font:inherit;padding:8px 12px;background:white;border:1px solid #c2d4d9;border-radius:8px;cursor:pointer;text-decoration:none;color:#113546}button:hover,a:hover{background:#e4f6f2}nav{position:sticky;top:0;background:#f2f6f7;z-index:3;padding:10px 0}section,article,details{background:white;border-radius:12px;border:1px solid #dae4e8;overflow:hidden}section,details{padding:14px;margin:15px 0}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(365px,100%),1fr));gap:14px}.photo{position:relative;background:#152c38;cursor:zoom-in;aspect-ratio:1.6}.photo img{position:absolute;width:100%;height:100%;object-fit:contain}.overlay{opacity:var(--alpha,.83)}article .row,article footer{padding:9px 12px;font-size:14px}article footer{font-size:13px}table{border-collapse:collapse;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:8px;border-bottom:1px solid #e4edf1}td:first-child,th:first-child{text-align:left}th{font-size:13px;color:#506b78}tr.best{background:#def6ec}tbody tr{cursor:pointer}tbody tr:hover{background:#edf5fa}summary{cursor:pointer;font-weight:650}.legend{display:flex;gap:15px;flex-wrap:wrap;padding:6px 0 14px}.legend span:before{content:"";background:var(--c);width:11px;height:11px;display:inline-block;border-radius:3px;margin-right:5px}dialog{border:0;border-radius:12px;width:min(96vw,1400px);padding:10px}dialog::backdrop{background:#102636eb}dialog .photo{height:76vh;width:100%;cursor:zoom-out}#title{margin:8px 0}#idx{max-width:42vw}input{accent-color:#0a7b67;vertical-align:middle}label{cursor:pointer}strong{font-weight:650}
+</style><main><header><div><b>COTA3D &nbsp; / &nbsp; EVALUACIÓN LOCAL</b><h1>Detección en fachadas</h1></div><div><a href="metricas.csv">Resumen CSV</a> <a href="desglose.csv">Detalle CSV</a></div></header>
+<p>81 muestras · 41 con daños anotados · 12 controles de fondo · 7 fotos y 21 fotogramas sin referencia</p>
+<nav><div><select id="kind" aria-label="Tipo de daño"></select> <select id="group" aria-label="Grupo"><option value="all">Toda la muestra</option><option value="pos">Daño anotado</option><option value="neg">Controles</option><option value="vid">Fotogramas</option><option value="visual">Fotos sin referencia</option></select></div>
+<div><button id="prev" aria-label="Anterior">←</button> <select id="idx" aria-label="Muestra"></select> <button id="next" aria-label="Siguiente">→</button></div>
+<label><input type="checkbox" id="show" checked> Máscaras</label><label>Opacidad <input aria-label="Opacidad" type=range id="alpha" min=0 max=100 value=83></label></nav>
+<h2 id="title"></h2><div class="legend" id="key"></div>
+<div id="cards"></div><p><small>Abre cualquier imagen para ampliarla. Usa ← y → para cambiar de muestra. Los porcentajes de área son la fracción de imagen marcada, no la confianza del modelo.</small></p>
+<section><h2 id="caption"></h2><div style="overflow:auto"><table><thead><tr><th>Motor</th><th>Dice medio</th><th>Precisión</th><th>Sensibilidad</th><th>Falsas alarmas</th><th>≥ 0,1 %</th><th>Video*</th><th>Media</th><th>Mediana</th><th>81 muestras</th><th>Carga¹</th></tr></thead><tbody id="results"></tbody></table></div>
+<p><small>Dice mide el solapamiento medio por imagen positiva. Precisión y sensibilidad se calculan por píxel en todas las referencias disponibles para la clase. Las falsas alarmas cuentan controles marcados, incluso por un píxel. La columna siguiente exige cubrir al menos el 0,1 % del control. * Fotogramas marcados de 21, sin medir aciertos. ¹ Inicio del proceso y preparación medidos por separado, incluida la inicialización según el motor.</small></p>
+<div id="gate"><p><strong>Cruce exploratorio · No es un séptimo modelo.</strong> Se conserva la máscara completa de SAM 3 + SERD únicamente si comparte al menos un píxel con OmniCrack30K en la misma imagen. No confirma cada zona. La regla se propuso después de ver los resultados y requiere otra muestra para validarla. Los tiempos son la suma estimada de ambas ejecuciones.</p></div>
+<div id="alerts"></div></section>
+<details><summary>Alcance de la comparación y tiempos</summary>
+<p>Solo se muestran motores que producen la clase elegida. En las fotos de CUBIT-InSeg se evalúa únicamente el daño anotado. BFDD procede de un grupo de captura y se priorizaron casos de pérdida. Esta muestra no valida la precisión en edificios nuevos. Un píxel sin anotar puede corresponder a un daño real. Las 21 imágenes de video son tres instantes de cada uno de siete recorridos, seis generados desde fotos. No se evaluó seguimiento continuo.</p>
+<p>OpenCrack y OmniCrack30K usan ventanas de 256 px. OmniCrack combina los pliegues 0, 1, 2 y 4 en BGR. ENSTRECT usa RGB, pliegue 0 y ventanas de 512 px. Sin reflejos adicionales en inferencia. TileSpall usa 864 px y fue diseñado para azulejos. Se compara su salida con pérdida superficial como aproximación. SAM 3 usa el texto «crack» y SERD con Sobel y umbral 0,45. Qwen3-VL 4B local propone cajas y SAM 2.1 Tiny las segmenta. Se agrupan spalling y peeling_paint como pérdida superficial. No se equiparan corrosión, eflorescencia ni vegetación con manchas.</p>
+<p>Tiempos locales en RTX 3060 portátil de 6 GB con memoria compartida y carga variable. Incluyen la primera inferencia, sin escritura de imágenes. Para Qwen se suma la llamada a LM Studio al tiempo de segmentación. No se repite el tiempo por cada clase. Son tiempos observados, no una prueba de velocidad con GPU exclusiva.</p></details>
+</main><dialog id="zoom"><div class="row"><h2 id="zoomTitle"></h2><label><input type=checkbox id="toggle" checked> Máscaras</label><button onclick="zoom.close()">Cerrar</button></div><div id="big"></div></dialog>
+<script>
+const D=/*RESULTADOS*/, $=id=>document.getElementById(id),kind=$('kind'),idx=$('idx'),group=$('group'),cards=$('cards'),zoom=$('zoom');
+const pct=n=>n==null?'—':n.toFixed(1)+'%',fmt=n=>n.toFixed(3)+' s',opt=(s,t,v)=>s.add(new Option(t,v))
+Object.entries(D.labels).forEach(([k,t])=>opt(kind,t,k))
+function list(focus=+idx.value){
+let k=kind.value;idx.innerHTML=''
+for(let c of D.cases){let pos=c.pixeles?.[k]>0||c.id<=5&&c.referencias[k];if(({all:true,neg:c.control,pos,vid:c.cuadro!=null,visual:c.id>=6&&c.id<=12})[group.value])opt(idx,'#'+c.id+' · '+c.nombre,c.id)}
+if([...idx.options].some(o=>o.value==focus))idx.value=focus;render()}
+function render(){
+const i=+idx.value,c=D.cases[i-1],k=kind.value,truth=c.referencias[k],rows=D.summary.filter(v=>v.clase===k).sort((a,b)=>(a.modelo==='gate')-(b.modelo==='gate')||b.dice-a.dice)
+$('gate').hidden=k!=='crack'
+$('title').textContent=c.nombre+' · '+c.dimensiones.join(' × ')+' px · '+(c.control?'Control de fondo':truth?'Con referencia':'Sin referencia para esta clase')
+$('key').innerHTML=(truth?[['#21d78b','Coincidencia'],['#ff3743','Fuera de la referencia'],['#00b3ed','Daño omitido']]:[['#ffb000','Predicción sin verificar']]).map(([color,t])=>'<span style="--c:'+color+'">'+t+'</span>').join('')
+cards.innerHTML=''
+function card(name,layer,time,desc,extra){
+let el=document.createElement('article')
+el.innerHTML='<div class="row"><strong>'+name+'</strong><small>'+time+'</small></div><div class="photo"><img alt="Foto" src="'+c.archivo+'">'+(layer?'<img class="overlay" alt="Máscara" src="capas/'+layer+'">':'')+'</div><footer><span>'+desc+'</span><b>'+extra+'</b></footer>'
+el.querySelector('.photo').onclick=()=>{$('big').innerHTML=el.querySelector('.photo').outerHTML;$('zoomTitle').textContent=name+' · #'+i;$('toggle').checked=$('show').checked;zoom.showModal()};cards.append(el)}
+card(truth?'Referencia':'Original',truth?i+'-'+k+'.png':'','',truth?'Anotación del conjunto':'Solo revisión visual',truth?'Azul = referencia':'')
+for(let v of rows){let m=v.modelo,a=D.details[m][i-1],b=a.counts[k];card(D.names[m],b?m+'/'+i+'-'+k+'.png':'',fmt(a.sec),b?b.toLocaleString('es')+' px · '+a.areas[k]+' % del área':'Sin marcas',!truth?'Sin evaluar':c.control||c.pixeles?.[k]===0?b?'Falsa alarma':'Sin alarma':'Dice '+pct(a.dice[k]))}
+$('caption').textContent=D.labels[k]+' · '+rows[0].n+' positivas · Resumen de toda la muestra'
+$('results').innerHTML=rows.map((a,j)=>'<tr class="'+(!j&&rows.length>1?'best':'')+'">'+[D.names[a.modelo],pct(a.dice),pct(a.precision),pct(a.sensibilidad),a.fp12+'/12',a.fp_grande+'/12',a.video+'/21',fmt(a.media),fmt(a.mediana),a.total+' s',a.carga+' s'].map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')
+$('alerts').innerHTML=rows.map(v=>{let ids=D.details[v.modelo].filter(a=>D.cases[a.id-1].control&&a.counts[k]);return ids.length?'<p>'+D.names[v.modelo]+' · '+ids.map(a=>'<button onclick="jump('+a.id+')">#'+a.id+'</button>').join(' ')+'</p>':''}).join('')}
+function jump(i){group.value='all';list(i)}
+function move(n){idx.selectedIndex=(idx.selectedIndex+n+idx.length)%idx.length;render()}
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);group.onchange=()=>list(0);kind.onchange=()=>{if(group.value==='all')group.value='pos';list(0)};idx.onchange=render
+$('big').onclick=()=>zoom.close()
+function opacity(){document.body.style.setProperty('--alpha',$('show').checked?$('alpha').value/100:0)}
+$('show').onchange=$('alpha').oninput=opacity;$('toggle').onchange=()=>{$('show').checked=$('toggle').checked;opacity()}
+document.onkeydown=e=>{if(!zoom.open&&!['INPUT','SELECT'].includes(e.target.tagName)&&['ArrowLeft','ArrowRight'].includes(e.key))move(e.key==='ArrowLeft'?-1:1)}
+list(1)</script></html>
